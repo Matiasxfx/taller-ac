@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOBINADOS AC - Sistema</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <div class="header"><h1>BOBINADOS "AC"</h1><div id="status">🔌 Conectando...</div></div>
+    <div class="container">
+        <div class="nav-menu">
+            <button class="nav-btn active" onclick="UI.mostrar('sec-presu', event)">📝 Presu</button>
+            <button class="nav-btn" onclick="UI.mostrar('sec-art', event)">📦 Catálogo</button>
+            <button class="nav-btn" onclick="UI.mostrar('sec-cli', event)">👥 Clientes</button>
+            <button class="nav-btn" onclick="UI.mostrar('sec-dolar', event)">💵 Dólar</button>
+        </div>
+
+        <div id="sec-presu" class="section active">
+            <div id="cabezal-reporte" class="solo-impresion">
+                <div style="display:flex; justify-content:space-between; border-bottom:2px solid #000;">
+                    <div><h2>BOBINADOS "AC"</h2><p>Bobinado de Motores Eléctricos</p></div>
+                    <div style="text-align:right;"><p>FECHA: <span id="rep-fecha"></span></p><p>PRESUPUESTO N°: <span id="rep-num"></span></p></div>
+                </div>
+                <p>CLIENTE: <b id="rep-cliente"></b> | TEL: <b id="rep-tel"></b></p>
+            </div>
+
+            <label class="no-print">👤 Cliente:</label>
+            <input type="text" class="no-print" placeholder="Buscar cliente..." onkeyup="UI.buscarClientes(this.value)">
+            <select id="lista-clientes" class="no-print"></select>
+
+            <label class="no-print">⚙️ Catálogo:</label>
+            <input type="text" class="no-print" placeholder="Buscar motor o SKU..." onkeyup="UI.buscarArticulos(this.value)">
+            <select id="lista-articulos" class="no-print"></select>
+            <input type="text" id="presu-nota" class="no-print" placeholder="Nota (Ej: Bobinado, Rulemanes)">
+            <button class="btn-main no-print" onclick="UI.agregarAlDetalle()">+ Agregar Catálogo</button>
+
+            <label class="no-print">🛠️ Carga Manual:</label>
+            <div style="display: flex; gap: 5px;" class="no-print">
+                <input type="text" id="manual-desc" placeholder="Descripción manual">
+                <input type="number" id="manual-precio" placeholder="$ Precio" style="width:120px;">
+                <button class="btn-main" onclick="UI.agregarManual()" style="background:var(--green); width:100px;">+ Manual</button>
+            </div>
+
+            <table id="tabla-presu">
+                <thead><tr><th>Detalle Técnico</th><th>Subtotal</th></tr></thead>
+                <tbody></tbody>
+            </table>
+            <div class="total-box">Total: $ <span id="presu-total">0</span></div>
+            <button class="btn-main no-print" onclick="UI.prepararImpresion()" style="margin-top:30px;">🖨️ GENERAR REPORTE PDF</button>
+        </div>
+
+        <div id="sec-art" class="section">
+            <input type="text" id="art-sku" placeholder="SKU / Código">
+            <input type="text" id="art-cat" placeholder="Categoría">
+            <input type="text" id="art-nom" placeholder="Nombre del Producto">
+            <input type="number" id="art-pre" placeholder="Precio">
+            <select id="art-mon"><option value="ARS">Pesos (ARS)</option><option value="USD">Dólares (USD)</option></select>
+            <button class="btn-main" onclick="UI.guardarNuevoArticulo()" style="background:var(--green)">Guardar Artículo</button>
+        </div>
+
+        <div id="sec-cli" class="section">
+            <input type="text" id="cli-nom" placeholder="Nombre / Razón Social">
+            <input type="text" id="cli-tel" placeholder="Teléfono">
+            <button class="btn-main" onclick="UI.guardarNuevoCliente()" style="background:var(--green)">Guardar Cliente</button>
+        </div>
+
+        <div id="sec-dolar" class="section">
+            <h3>💵 Dólar Actual: $ <span id="dolar-actual-txt">1</span></h3>
+            <input type="number" id="dolar-input" placeholder="Nueva cotización">
+            <button class="btn-main" onclick="UI.actualizarDolar()">Guardar en Base de Datos</button>
+        </div>
+    </div>
+
+    <template id="template-fila-presu">
+        <tr><td class="td-desc"></td><td class="td-total"></td></tr>
+    </template>
+
+    <script src="api.js"></script>
+    <script src="ui.js"></script>
+    <script>window.onload = () => UI.inicializar();</script>
+</body>
+</html>

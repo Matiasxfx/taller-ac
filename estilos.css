@@ -1,0 +1,24 @@
+:root { --blue: #1d4ed8; --light: #f1f5f9; --dark: #1e293b; --green: #059669; }
+body { font-family: 'Segoe UI', sans-serif; background: var(--light); margin: 0; }
+.header { background: white; padding: 15px; text-align: center; border-bottom: 4px solid var(--blue); }
+.container { max-width: 900px; margin: auto; padding: 20px; }
+.nav-menu { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+.nav-btn { flex: 1; padding: 15px; border: 2px solid var(--blue); background: white; color: var(--blue); cursor: pointer; border-radius: 10px; font-weight: bold; }
+.nav-btn.active { background: var(--blue); color: white; }
+.section { background: white; padding: 25px; border-radius: 15px; display: none; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+.active { display: block; }
+input, select, button { width: 100%; padding: 12px; margin: 8px 0; border-radius: 8px; border: 1px solid #ccc; font-size: 1rem; box-sizing: border-box; }
+.btn-main { background: var(--blue); color: white; border: none; font-weight: bold; cursor: pointer; }
+table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+th, td { padding: 12px; border: 1px solid #ddd; text-align: left; }
+th { background: #f8fafc; }
+.total-box { text-align: right; font-size: 2rem; color: var(--blue); font-weight: bold; margin-top: 20px; }
+.solo-impresion { display: none; }
+
+@media print {
+    .nav-menu, .header, .btn-main, input, select, label, h2, .no-print { display: none !important; }
+    .solo-impresion { display: block !important; margin-bottom: 30px; }
+    .container { max-width: 100%; margin: 0; }
+    .section { box-shadow: none; display: block !important; }
+    table, th, td { border: 1px solid black !important; color: black; }
+}
